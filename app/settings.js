@@ -1,9 +1,10 @@
 import React from 'react';
-import { View, Text, StyleSheet, Dimensions } from 'react-native';
+import { View, Text, StyleSheet, Dimensions, Image, TouchableOpacity } from 'react-native';
 import Constants from "expo-constants";
 
-const { width } = Dimensions.get('window');
 
+const { width, height } = Dimensions.get('window');
+const route = '/'
 const UserProfile = () => {
   return (
     <View
@@ -12,44 +13,146 @@ const UserProfile = () => {
     >
       <View style={styles.card}>
         <View style={styles.avatar}>
-          <Text style={styles.avatarText}>JD</Text>
+              <Image
+              source={require('../img/einesp.png')}
+              style={styles.image}
+              resizeMode="cover"
+            />
         </View>
         <Text style={styles.userName}>John Doe</Text>
-        
-        <LevelBar label="Strength" value={7} color="#FF6B6B" />
-        <LevelBar label="Agility" value={5} color="#4ECDC4" />
-        <LevelBar label="Intelligence" value={8} color="#45B7D1" />
+        <View style={styles.line} />
+        <Text style={styles.userDescription}>Boss</Text>
       </View>
+      <View style={styles.cardserver}>
+        <View style={styles.contenidorimatge}>
+          <Image
+                source={require('../img/server.png')}
+                style={styles.imageserver}
+                resizeMode="cover"
+          />
+        </View>
+        <View style={styles.contenidorbutoserver}>
+              <TouchableOpacity style={[styles.category,{backgroundColor:'#cb9fff'},{zIndex:2}]} onPress={() => { pantallacarga() }}>
+                    <Text style={styles.categoryIcon}>Hola</Text>{/*walking mobile-alt user-friends hand-holding-heart hands-helping*/}
+                    <Text style={styles.categoryName}>Hola</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={[styles.category,{backgroundColor:'#563E72'}, {position:'absolute'}, {top:height*0.04},{zIndex:0}]} onPress={() => router.push()}>
+                    <Text style={styles.categoryIcon}>Hola</Text>{/*walking mobile-alt user-friends hand-holding-heart hands-helping*/}
+                    <Text style={styles.categoryName}>Hola</Text>
+              </TouchableOpacity>
+              
+       </View>
+       
+      </View>
+              <Text style={styles.userName}>Manage permissions</Text>
+        <View style={styles.lineserver} />
+
     </View>
   );
 };
 
-const LevelBar = ({ label, value, color }) => {
-  return (
-    <View style={styles.levelContainer}>
-      <View style={styles.levelLabel}>
-        <Text style={styles.labelText}>{label}</Text>
-        <Text style={styles.valueText}>{value}/10</Text>
-      </View>
-      <View style={styles.levelBar}>
-        <View style={[styles.levelProgress, { width: `${value * 10}%`, backgroundColor: color }]} />
-      </View>
-    </View>
-  );
-};
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    
+    backgroundColor: '#232531',
     alignItems: 'center',
-    padding: 20,
+
+  },
+    contenidorimatge: {
+    
+    width: width * 0.5,
+    alignItems: 'center',
+    justifyContent: 'center',
+
+
+     
+
+  },
+  contenidorbutoserver: {
+    
+    height: height * 0.2,
+    justifyContent: 'center',
+
+    alignItems: 'center',
+    width: width * 0.5,
+
+  },
+    categoryIcon: {
+    fontSize: 25,
+    textAlign:'center',
+  
+    alignItems:'center',
+    marginBottom: 10,
+  },
+  categoryName: {
+     fontSize: 12,
+
+    fontFamily:'Rubik-Black',
+    color: 'white',
+    textAlign:'center',
+  },
+    category: {
+  
+    backgroundColor: '#cb9fff',//#b6f36a #fd9a63 #94dfb #fede67
+    borderRadius: 8,
+    padding: width*0.05,
+    height:width*0.25,
+    width: width*0.40,
+    margin:5,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  line: {
+    width: 64,                     // 4 rem  (Tailwind w-16)
+    height: 4,                     // 0.25 rem (Tailwind h-1)
+    backgroundColor: '#3B82F6',    // Tailwind blue-500
+    borderRadius: 9999,            // rounded-full
+    alignSelf: 'center',           // mx-auto  →  center
+    marginBottom: 12,              // pequeño espacio antes del texto
+  },
+    lineserver: {
+    width: 64,                     // 4 rem  (Tailwind w-16)
+    height: 4,                     // 0.25 rem (Tailwind h-1)
+   backgroundColor:'#cb9fff',    // Tailwind blue-500
+    borderRadius: 9999,            // rounded-full
+    alignSelf: 'center',           // mx-auto  →  center
+    marginBottom: 12,              // pequeño espacio antes del texto
+  },
+  image: {
+    width: 510,
+    height: 250,
+
+   
+    alignItems: 'center',
+    justifyContent: 'center',
+    left:0,
+    margin:0,
+    padding:0,
+
+    
+  },
+   imageserver: {
+    width: 160,
+    height: 170,
+
+   
+    alignItems: 'center',
+    justifyContent: 'center',
+
+    right:0,
+    margin:0,
+    padding:0,
+
+    
   },
   card: {
-    backgroundColor: 'rgba(255, 255, 255, 0.9)',
-    borderRadius: 20,
-    padding: 30,
-    width: Math.min(320, width - 40),
+    backgroundColor: '#232531',
+    padding:30,
+    width: '100%',
     alignItems: 'center',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 10 },
@@ -57,14 +160,23 @@ const styles = StyleSheet.create({
     shadowRadius: 30,
     elevation: 5,
   },
+   cardserver: {
+    backgroundColor: '#232531',
+    width: '100%',
+     flexDirection: 'row', 
+ 
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.1,
+    shadowRadius: 30,
+
+  },
   avatar: {
-    width: 100,
-    height: 100,
+    width: 300,
+    height: 190,
     borderRadius: 50,
-    backgroundColor: '#764ba2',
-    justifyContent: 'center',
-    alignItems: 'center',
+
     marginBottom: 20,
+   
   },
   avatarText: {
     fontSize: 40,
@@ -73,9 +185,15 @@ const styles = StyleSheet.create({
   },
   userName: {
     fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 25,
-    color: '#333',
+    fontWeight: '900',
+    marginBottom: 5,
+    color: '#fff',
+  },
+  userDescription: {
+    fontSize: 15,
+    fontWeight: '900',
+    marginBottom: 5,
+    color: '#fff',
   },
   levelContainer: {
     width: '100%',

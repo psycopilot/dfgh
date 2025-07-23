@@ -32,14 +32,7 @@ const CybersecurityPresentation = (slideos) => {
     // Load points and completed levels from storage
     const loadData = async () => {
       try {
-        const savedPoints = await AsyncStorage.getItem('points');
-        const savedLevels = await AsyncStorage.getItem('completedLevels');
-        if (savedPoints !== null) {
-          setPoints(parseInt(savedPoints));
-        }
-        if (savedLevels !== null) {
-        setCompletedLevels(JSON.parse(savedLevels));
-        }
+       
       } catch (e) {
         console.log("y",e);
         console.log("s");
@@ -250,17 +243,17 @@ const CybersecurityPresentation = (slideos) => {
                   <TouchableOpacity style={[styles.touchable, {position:'absolute'},{top:13},{backgroundColor:ombra[index % ombra.length]},{zIndex:-1},]}><Text style={[{color:ombra[index % ombra.length]},styles.optionText]}>{item}</Text></TouchableOpacity>
                 </View>
               ))}
-            <View style={[{position:'relative'},slide.content[0].length >30 && slide.content[1].length >30 && slide.content[2].length >30 ? {marginTop:3} : {marginTop:40}]}>
+            <View style={[{position:'relative'},slide.content[0].length >30 && slide.content[1].length >30 && slide.content[2].length >30 ? {marginTop:3} : {marginTop:30}]}>
               <TouchableOpacity
                 style={[styles.helloTouchable,,{marginTop:0}]}
                 onPress={() => checkAnswer(index)}
               >
-                <Text style={[styles.optionText,{textAlign:'center'}]}>Corregir</Text>
+                <Text style={[styles.optionText,{textAlign:'center'}]}>Correct</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 style={[styles.helloTouchable,{position:'absolute'},{marginTop:3},{backgroundColor:'#3CB44C'},{zIndex:-1}]}
               >
-                <Text style={[styles.optionText,{textAlign:'center'}]}>Corregir</Text>
+                <Text style={[styles.optionText,{textAlign:'center'}]}>Correct</Text>
               </TouchableOpacity>
             </View>  
             </View>
@@ -285,31 +278,31 @@ const CybersecurityPresentation = (slideos) => {
       <Animated.View style={[styles.popup, styles.nosurt, { transform: [{ translateY: dolentatop }] }]} visible={isModalVisible}>
         <TouchableOpacity style={{ alignItems: 'center' }} onPress={handleModal}>
           <View style={styles.ampli}>
-            <Text style={styles.popuptext}>Incorrecto</Text>
+            <Text style={styles.popuptext}>Incorrecte</Text>
           </View>
         </TouchableOpacity>
       </Animated.View>
       <Animated.View style={[styles.popup2, styles.nosurt, { transform: [{ translateY: bonatop }] }]} visible={isModalVisible2}>
         <TouchableOpacity style={{ alignItems: 'center' }} onPress={handleModal2}>
           <View style={styles.ampli}>
-            <Text style={styles.popuptext}>Correcto</Text>
+            <Text style={styles.popuptext}>Correcte</Text>
           </View>
         </TouchableOpacity>
       </Animated.View>
       <Animated.View style={[styles.popup2, styles.nosurt, { transform: [{ translateY: finaltop }] }]} visible={isModalVisible3}>
         <TouchableOpacity style={{ alignItems: 'center' }} onPress={handleModal3baixa}>
           <View style={styles.ampli}>
-            <Text style={styles.popuptext}>¡HAS ACABADO!</Text>
+            <Text style={styles.popuptext}>¡HAS ACABAT!</Text>
           </View>
         </TouchableOpacity>
       </Animated.View>
       <View style={styles.navButtons}>
         <View>
          <TouchableOpacity onPress={() => changeSlide(-1)} style={[styles.button,{zIndex:5}]}>
-          <Text style={styles.buttonText}>Previous</Text>
+          <Text style={styles.buttonText}>Before</Text>
          </TouchableOpacity>
          <TouchableOpacity onPress={() => changeSlide(-1)} style={[styles.button,{zIndex:2},{marginTop:15},{backgroundColor:'#37A547'},{position:'absolute'}]}>
-          <Text style={styles.buttonText}>Previous</Text>
+          <Text style={styles.buttonText}>Before</Text>
         </TouchableOpacity>
         </View>
         {/**Next butons */}
@@ -350,9 +343,9 @@ const styles = StyleSheet.create({
     backgroundColor: 'red',
   },
   imatge:{
-    height:width*0.5,
+    height:width*0.3,
     alignContent:'center',
-    width:width*0.5,
+    width:width*0.8,
    
    
     
@@ -418,7 +411,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: 20,
     position: 'sticky',
-    top: 40,
+    top: 0,
     zIndex: 1,
     fontWeight: 'bold',
     paddingBottom: 10,

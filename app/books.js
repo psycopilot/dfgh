@@ -27,34 +27,7 @@ const images = [
 
 const HorizontalSlider = () => {
   return (<View style={[ {height:height},{backgroundColor:'#111827'},{justifyContent:'center'}]}>
-     <View style={styles.bloque}>
-      <Text style={styles.titol}>MENTAL HEALTH LEVEL</Text>
-      <ScrollView 
-       horizontal
     
-      showsHorizontalScrollIndicator={false}
-      style={styles.scrollView}
-      >
-             
-        <View  style={[styles.imageContainer,{marginLeft:40}]}>
-          <View style={styles.image} ><Image source={ require('../img/level1.png')} style={styles.images}/><Text style={styles.nivel}>LEVEL 1</Text></View>
-        </View>
-        <View  style={styles.imageContainer}>
-          <View style={styles.image} ><Image source={ require('../img/level1.png')} style={styles.images}/><Text style={styles.nivel}>LEVEL 1</Text></View>
-        </View>
-        <View  style={styles.imageContainer}>
-          <View style={styles.image} ><Image source={ require('../img/level1.png')} style={styles.images}/><Text style={styles.nivel}>LEVEL 1</Text></View>
-        </View>
-        <View  style={[styles.imageContainer,{marginRight:20}]}>
-          <View style={styles.image} ><Image source={ require('../img/level1.png')} style={styles.images}/><Text style={styles.nivel}>LEVEL 1</Text></View>
-        </View>
-        <LevelBar label={"hola"} value={ 100 / 2} color={"red"} />
-  
-      </ScrollView>
-      
-      
-     </View>
-   
     </View>
   );
 };

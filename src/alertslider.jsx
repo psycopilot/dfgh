@@ -30,7 +30,8 @@ const LevelBar = React.memo(({ value, color }) => {
 });
 
 const CybersecurityPresentation = ({slideos,estic,surt,final,acciofinal}) => {
-  console.log("estic"+estic);
+  //Estic és la variable diapositiva que indica en quina diapositiva estic c
+  console.log("estic al butó número següent que és aquesta diapositiva"+estic);
   const [sound, setSound] = useState(null);
   const [isPlaying, setIsPlaying] = useState(false);
   
@@ -102,7 +103,7 @@ const CybersecurityPresentation = ({slideos,estic,surt,final,acciofinal}) => {
  
   const dolentatop = useRef(new Animated.Value(0)).current;
   const bonatop = useRef(new Animated.Value(0)).current;
-  const finaltop = useRef(new Animated.Value(0)).current;
+  const finaltopbreath = useRef(new Animated.Value(0)).current;
   console.log("reincia");
 
   const router = useRouter();
@@ -152,7 +153,7 @@ const CybersecurityPresentation = ({slideos,estic,surt,final,acciofinal}) => {
 
   const handleModal3 = () => {
     console.log("handlemodal3");
-    Animated.timing(finaltop, {
+    Animated.timing(finaltopbreath, {
       toValue: 200,
       duration: 1200,
       useNativeDriver: true,
@@ -162,7 +163,7 @@ const CybersecurityPresentation = ({slideos,estic,surt,final,acciofinal}) => {
 
   const handleModal3baixa = () => {
   console.log("handlemodal3baixa");
-    Animated.timing(finaltop, {
+    Animated.timing(finaltopbreath, {
       toValue: 0,
       duration: 1000,
       useNativeDriver: true,
@@ -295,13 +296,14 @@ const CybersecurityPresentation = ({slideos,estic,surt,final,acciofinal}) => {
           ) : (
             <View style={{alignItems:'center'}} >
               <Text style={[styles.text]}>{slide.content } </Text>
+              {/*Això és l'animació per respirar */}
              <View style={{overflow: 'hidden',backgroundColor:'#37A547',width:200,borderRadius:100,alignContent:'center',alignItems:'center',justifyContent:'center'}}>
               <Text style={{position:'absolute', fontFamily:'Rubik-Bold'}}>BREATHE IN</Text>
-              {currentSlide ==4 && estic ==1 &&<Animated.View style={[styles.popup2, styles.nosurt, { transform: [{ translateY: finaltop }] }]} visible={true}>
+              {currentSlide ==4 && estic ==1 &&<Animated.View style={[styles.popup2, styles.nosurt, { transform: [{ translateY: finaltopbreath }] }]} visible={true}>
            
              <Text style={{fontFamily:'Rubik-Bold'}}>BREATHE OUT</Text>
               </Animated.View>}
-              {currentSlide==5  && estic ==1  &&<Animated.View style={[styles.popup2, styles.nosurt, { transform: [{ translateY: finaltop }] }]} visible={true}>
+              {currentSlide==5  && estic ==1  &&<Animated.View style={[styles.popup2, styles.nosurt, { transform: [{ translateY: finaltopbreath }] }]} visible={true}>
            
            <Text style={{fontFamily:'Rubik-Bold'}}>BREATHE OUT</Text>
             </Animated.View>}
@@ -327,8 +329,8 @@ const CybersecurityPresentation = ({slideos,estic,surt,final,acciofinal}) => {
   }), [bonatop]);
 
   const acabadoStyle = useMemo(() => ({
-    transform: [{ translateY: finaltop }],
-  }), [finaltop]);
+    transform: [{ translateY: finaltopbreath }],
+  }), [finaltopbreath]);
   const MyComponent = React.memo((props) => {
     // Render logic
   });

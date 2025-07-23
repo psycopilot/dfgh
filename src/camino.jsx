@@ -3,22 +3,19 @@ import { useRouter } from 'expo-router';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Dimensions,Image, Animated } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Constants from "expo-constants";
-//import { dolentatop } from '../app/pantallacarga';
-
-
-import parseErrorStack from 'react-native/Libraries/Core/Devtools/parseErrorStack';
 let allargada;
 const { width, height } = Dimensions.get('window');
+//Aquest són els 4 colors principals amb les seves formes
 let ombra =['#563E72','#B48E02','#6996AC',"#B36E47"];
 let lila = ['#cb9fff',"#fede67","#94d9fb","#fd9a63"];
-let isUpdating = false;
 console.log("allargadass" + allargada);
-
 let dretaoesquerra = 1;
 let primera = true;
+//Constructor del cercle de la lecció
 const LessonButton = ({ lessonNumber, direccion, posicio, nivells, anterior,desplasament,color }) => {
   const router = useRouter();
- // console.log("allargada" + allargada);
+ // codi que tria la posició del cercle
+ // Si no és la primera bola d'un apartat
   if(primera ==false){
   // Usage example
    if(dretaoesquerra ==1 &&primera==false){
@@ -26,33 +23,32 @@ const LessonButton = ({ lessonNumber, direccion, posicio, nivells, anterior,desp
     if(allargada >= 0.31){
        dretaoesquerra = -1;
     }
-  }
-  
-  else {
+   }
+   else {
    allargada += -0.15;
 
-  }
-  if(allargada <=-0.349){
+   }
+   if(allargada <=-0.349){
     dretaoesquerra = 1;
     allargada +=0.15;
+  }
  }
-}
-else{
+ //Si és la primera bola d'un apartat
+ else{
   primera = false;
   allargada = 0;
 }
-  
-  console.log(posicio+"anterior"+anterior  +"valoractual"+ (nivells))
+  console.log(posicio+"anterior"+anterior  +"valoractual"+ (global.nivellBusiness))
   return(
     <View>
       {/* posicio es superior a valor actual es si el cercle es més gran que el nivell del usuari, ho inutilitzi */}
-      <TouchableOpacity 
-        style={[styles.lesson, {backgroundColor:lila[color]},posicio+anterior  >= (nivells) && styles.pressed, {marginLeft:width*allargada}]} 
+      <TouchableOpacity n
+        style={[styles.lesson, {backgroundColor:lila[color]},posicio+anterior  >= (global.nivellBusiness) && styles.pressed, {marginLeft:width*allargada}]} 
         onPress={() => {
           if (posicio + anterior>= nivells) { 
             console.log(posicio + "a" + nivells + "pos+valoractual");
-           
-          } else {
+          } 
+          else {
             router.push(direccion);
           }
         }}>
@@ -62,16 +58,13 @@ else{
     </View>
   );
 }
-
-
-
+//conjunt de cercles més títol
 const LanguageLearnerApp = ({coursename, lessons1, estica, titol,anterior,color}) => {
   const dolentatop = useRef(new Animated.Value(-height*0.2)).current;
-  const [completedLevels, setCompletedLevels] = useState([]);
-  
+  const [completedLevels, setCompletedLevels] = useState([]); 
   console.log("dolentatop"+dolentatop.current);
   const [points, setPoints] = useState(0);
-
+  //Esto sirve para que el popup aparezca al cargar la pantalla
   setTimeout(() => {
     Animated.timing(dolentatop, {
       toValue: height*1 ,
@@ -79,11 +72,11 @@ const LanguageLearnerApp = ({coursename, lessons1, estica, titol,anterior,color}
       useNativeDriver: true,
     }).start();
   }, 100);
-  let nivell = useRef(2);
+  let nivell = useRef(8);
   console.log(titol);
   var hola = 0;
-  const [isLoading, setIsLoading] = useState(true);
-
+ // Empty dependency array ensures this runs once after the component mounts
+  console.log(nivell.current + "length");
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -109,7 +102,7 @@ const LanguageLearnerApp = ({coursename, lessons1, estica, titol,anterior,color}
         const savedLevels = await AsyncStorage.getItem('completedLevels');
         console.log("puntets"+savedPoints);
         if (savedPoints !== null) {
-          setPoints(parseInt(savedPoints));
+          setPoints(700);
         }
         if (savedLevels !== null) {
           setCompletedLevels(JSON.parse(savedLevels));
@@ -129,20 +122,10 @@ const LanguageLearnerApp = ({coursename, lessons1, estica, titol,anterior,color}
     };
    
     loadData();
-  }, []); // Empty dependency array ensures this runs once after the component mounts
-
-
-  console.log(nivell.current + "length");
-
+  }, []);
   return (
     <View style={styles.container}>
-      <Animated.View style={[styles.popup, styles.nosurt, { transform: [{ translateY: dolentatop }] }]} visible={true}>
-        <TouchableOpacity style={{ alignItems: 'center' }}>
-          <View style={styles.ampli}>
-            <Text style={styles.popuptext}>Hello!</Text>
-          </View>
-        </TouchableOpacity>
-      </Animated.View>
+      {/*coursename només ho té el primer tema de la pantalla y fa que el nom del conjunt de temes tingui el mateix color que el primer tema*/}
       {coursename != undefined && (<View >
         <View style={[styles.header,{backgroundColor:lila[color]},{borderBottomColor:ombra[color]},{borderBottomWidth:5}]}>
           <Text style={styles.headerText}>{coursename}</Text> 
@@ -156,22 +139,22 @@ const LanguageLearnerApp = ({coursename, lessons1, estica, titol,anterior,color}
             </View> 
           </View> 
         </View>
-       
        </View>
       )}
       <View style={styles.main}>
+        {/*títol del tema */}
         <View style={styles.titols}>
           <Text style={[styles.title,{backgroundColor:lila[color]}]}>{titol}</Text>
           <Text style={[styles.title, {position:'absolute', top:height*0.019, backgroundColor:ombra[color], zIndex:-1}]}>{titol}</Text>
         </View>
         <View style={styles.lessonPath}>
+        
           {lessons1.map((lesson, index) => {
           
             console.log("hola" + hola)
             return (
             <React.Fragment key={lesson.id}>
               <LessonButton lessonNumber={lesson.number} color={color} desplasament ={allargada}anterior={anterior} direccion={estica + (index+1).toString()} posicio={index} nivells={nivell.current} />
-              
             </React.Fragment>
           )})}
         </View>
@@ -194,24 +177,19 @@ const styles = StyleSheet.create({
   puntos:{
     position:'absolute',
     right:30,
-    top:Constants.statusBarHeight+6,
- 
 
+    top:Constants.statusBarHeight,
     justifyContent:'center',
     alignitems:'center',
     alignContent:'center',
-
     flexDirection:'row',
- 
   },
   numpuntos:{
-    fontSize:35,
+    fontSize:25,
     marginLeft:4,
-
     fontFamily:'Rubik-Black',
     color:'white',
     verticalAlign:'middle',
-
     justifyContent:'center',
   },
   popup:{
@@ -230,7 +208,6 @@ const styles = StyleSheet.create({
     backgroundColor: lila,//3e2ba4
     padding: 20,
     alignItems: 'center',
-
     flexDirection:'row',
     paddingTop:Constants.statusBarHeight,
     justifyContent:'center',
@@ -246,7 +223,7 @@ const styles = StyleSheet.create({
     top:5,
     fontFamily:'Rubik-Black',
     letterSpacing:-0.4,
-    fontSize: 35,
+    fontSize: 20,
     zIndex:5000,
 
   },

@@ -5,7 +5,7 @@ import {Link} from "expo-router";
 import { FontAwesome } from '@expo/vector-icons';
 import { useRouter, useSegments  } from 'expo-router';
 const { width, height } = Dimensions.get('window');
-const Main = () =>{
+const Barranav = () =>{
   const router = useRouter();
   const segments = useSegments();
   const surtnavbar =segments.includes("chat");
@@ -18,7 +18,7 @@ const Main = () =>{
         <FontAwesome name="home" size={34} color="#fff" />
        
       </TouchableOpacity>
-    <TouchableOpacity style={styles.navItem} onPress={() => console.log('Search pressed')}>
+    <TouchableOpacity style={styles.navItem} onPress={() => router.push('/provarelaciona')}>
         <FontAwesome name="search" size={34} color="#fff" />
    
       </TouchableOpacity>
@@ -83,4 +83,4 @@ const styles = StyleSheet.create({
       color:'#fff',
   }
   });
-export default Main;
+export default Barranav;

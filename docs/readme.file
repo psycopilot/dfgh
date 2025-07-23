@@ -1,0 +1,8 @@
+Arxiu index.js
+   Quatre rutes de camins,
+       la ruta "business" que el document del camins està a inici
+Arxiu camino.jsx
+   constructor del cami i del cercles de les lliçons
+   Són exportats a l'apartat courses on allà tenim posat les dades
+   per cada tema necessites cridar una altra vegada el component
+   

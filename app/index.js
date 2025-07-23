@@ -1,4 +1,4 @@
-import Main from '../src/main';
+import Barranav from '../src/main';
 import { useFonts } from 'expo-font';
 import AntDesign from '@expo/vector-icons/AntDesign';
 import CybersecurityPresentation from '../src/alertslider';
@@ -33,7 +33,12 @@ export default function Index(){
   const [isLoading, setIsLoading] = useState(false);
   console.log("reincia");
   const [diapo, setDiapo] = useState(1);
-
+  useEffect(() => {
+    // Esto corre **solo al montar** este componente
+    if (global.nivellBusiness === undefined) {
+      global.nivellBusiness = 5;
+    }
+  }, []);
   const canviar = (param) => {
     setDiapo(param);
     setIsLoading((previsLoading) => !previsLoading);// Update state on press
@@ -43,27 +48,7 @@ export default function Index(){
   };
   let alturatito = 70;
   
-  const useOpacityAnimation = () => {
-    const opacityAnim = useRef(new Animated.Value(0)).current;
-  
-    useEffect(() => {
-      const animation = Animated.timing(opacityAnim, {
-        toValue: 100,
-        duration: 1500,
-        useNativeDriver: false, // Cambiado a false ya que opacity no es compatible con el driver nativo
-      });
-  
-      const reverseAnimation = Animated.timing(opacityAnim, {
-        toValue: 0,
-        duration: 1500,
-        useNativeDriver: false,
-      });
-  
-      Animated.loop(Animated.sequence([animation, reverseAnimation])).start();
-    }, [opacityAnim]);
-  
-    return opacityAnim;
-  };
+
 
   const lessons1a1 = [
     {id: 1,
@@ -308,7 +293,8 @@ export default function Index(){
       </View>
     );
   }
-  const FoodItem = ({ name, price, imageUrl,route }) => {
+  //Constructor del barra horitzontal allargada homepage abaix
+  const HoritzontaDiv = ({ name, price, imageUrl,route }) => {
     const router = useRouter();
     return(
     
@@ -326,9 +312,8 @@ export default function Index(){
   );
   }
 
-  const CategoryItem = ({ emoji, name,route,backcolor, fondo}) =>{ 
+  const QuadratFields = ({ emoji, name,route,backcolor, fondo}) =>{ 
     const router = useRouter();
-    
     paraula++;
     if(paraula==3){
       paraula=0;
@@ -351,15 +336,15 @@ export default function Index(){
     }
     return(
     <View>
-    <TouchableOpacity style={[styles.category,{backgroundColor:backcolor}]} onPress={() => { pantallacarga() }}>
-         <Text style={styles.categoryIcon}>{emoji}</Text>{/*walking mobile-alt user-friends hand-holding-heart hands-helping*/}
-         <Text style={styles.categoryName}>{name}</Text>
-    </TouchableOpacity>
-    <TouchableOpacity style={[styles.category,{backgroundColor:fondo}, {position:'absolute'}, {top:height*0.005},{zIndex:-10}]} onPress={() => router.push(route)}>
-         <Text style={styles.categoryIcon}>{emoji}</Text>{/*walking mobile-alt user-friends hand-holding-heart hands-helping*/}
-         <Text style={styles.categoryName}>{name}</Text>
-    </TouchableOpacity>
- 
+      <TouchableOpacity style={[styles.category,{backgroundColor:backcolor}]} onPress={() => { pantallacarga() }}>
+          <Text style={styles.categoryIcon}>{emoji}</Text>{/*walking mobile-alt user-friends hand-holding-heart hands-helping*/}
+          <Text style={styles.categoryName}>{name}</Text>
+      </TouchableOpacity>
+      <TouchableOpacity style={[styles.category,{backgroundColor:fondo}, {position:'absolute'}, {top:height*0.005},{zIndex:-10}]} onPress={() => router.push(route)}>
+          <Text style={styles.categoryIcon}>{emoji}</Text>{/*walking mobile-alt user-friends hand-holding-heart hands-helping*/}
+          <Text style={styles.categoryName}>{name}</Text>
+      </TouchableOpacity>
+  
     </View>
   );
   };
@@ -399,8 +384,9 @@ export default function Index(){
   console.log("diapo"+diapo);
     return ( 
     <SafeAreaView style={styles.container}>
+        {/*botons del mig */}
         {isLoading && diapo==1 ? <CybersecurityPresentation estic={diapo} slideos={lessons1a1[0].exercicis} surt={canviar} final={showEND} acciofinal={setShowEND}/>: null}
-        {isLoading && diapo==2?  <CybersecurityPresentation estic={diapo} slideos={lessons1a1[1].exercicis} surt={canviar} final={showEND} acciofinal={setShowEND}/>: null}
+        {isLoading && diapo==2 ? <CybersecurityPresentation estic={diapo} slideos={lessons1a1[1].exercicis} surt={canviar} final={showEND} acciofinal={setShowEND}/>: null}
        <Animated.View style={[styles.popup,  { transform: [{ translateY: dolentatop }] }]} visible={true}>
         <TouchableOpacity style={{ alignItems: 'center' }}>
           <View style={styles.ampli}>
@@ -425,10 +411,10 @@ export default function Index(){
         <Text style={styles.title}>FIELDS</Text>
         
         <View style={styles.categories}>
-          <CategoryItem emoji={<FontAwesome5 name="walking" size={34} color="#fff" />} name="Teenagers" route="/courses/Sport" backcolor={tronja} fondo={ombra[3]} />{/**#333645 */}
-          <CategoryItem emoji={<FontAwesome5 name="mobile-alt" size={34} color="#fff" />} name="Business"  route="/courses/Diet/inici" backcolor={blau} fondo={ombra[2]}/>
-          <CategoryItem emoji={<FontAwesome5 name="user-friends" size={34} color="#fff" />} name="Encara a decidir"  backcolor={groc} fondo={ombra[1]}/>
-          <CategoryItem emoji={<FontAwesome5 name="hand-holding-heart" size={34} color="#fff" />} name="Encara a decidir" route="/diary"  backcolor={lila} fondo={ombra[0]}/>
+          <QuadratFields emoji={<FontAwesome5 name="walking" size={34} color="#fff" />} name="Teenagers" route="/courses/Sport" backcolor={tronja} fondo={ombra[3]} />{/**#333645 */}
+          <QuadratFields emoji={<FontAwesome5 name="mobile-alt" size={34} color="#fff" />} name="Business"  route="/courses/Business/inici" backcolor={blau} fondo={ombra[2]}/>
+          <QuadratFields emoji={<FontAwesome5 name="user-friends" size={34} color="#fff" />} name="Encara a decidir"  backcolor={groc} fondo={ombra[1]}/>
+          <QuadratFields emoji={<FontAwesome5 name="hand-holding-heart" size={34} color="#fff" />} name="Encara a decidir" route="/diary"  backcolor={lila} fondo={ombra[0]}/>
           
         </View>
         <Text style={[styles.title,{marginBottom:10}]}>ALERT BUTTONS</Text>
@@ -437,21 +423,21 @@ export default function Index(){
         </View>
         <View>
            <Text style={styles.sectionTitle}>AI Mental Helper</Text>
-        
-           <FoodItem
+           {/*El constructor està al mateix document */}
+           <HoritzontaDiv
              name="Loneliness assistant"
              price="Talk with AI and relieve your Loneliness"
              imageUrl="https://via.placeholder.com/80"
              route="AItalk/chat"
             />
-           <FoodItem
+           <HoritzontaDiv
             name="Mysogionistic helper"
             price="6.70"
             imageUrl="https://via.placeholder.com/80"
             />
           </View>
        </ScrollView>
-      {!isLoading &&<Main />}
+      {!isLoading &&<Barranav />}
     </SafeAreaView>);
 }
 const styles = StyleSheet.create({

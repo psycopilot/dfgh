@@ -20,66 +20,41 @@ export const lessons1a1 = [
     exercicis:[
       {
         "teoria": true,
-        "title": "¿Qué es la Salud Mental?",
-        "content":<> <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[0]},]}>Bienvenidos</Text> a nuestra sesión sobre la relación entre la nutrición y la salud mental. Hoy exploraremos cómo lo que comemos puede influir directamente en nuestro bienestar emocional.</>,
-        "image":require("./images/hola.png"),
+        "title": "What is a SIEM?",
+        "content":<>  A SIEM (Security Information and Event Management) is a system that <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[0]},]}>collects, analyzes, and correlates</Text> data from different sources (like firewalls, servers, and applications) to detect suspicious activity and security threats in real time. </>,
+        "image":require("./images/splunk.png"),
       },
-      {
-        "teoria": true,
-        "title": "IMPACTO DE LOS ALIMENTOS EN EL BIENESTAR EMOCIONAL",
-        "content": <>Los <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[0]},]}>alimentos</Text> influyen en nuestro <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[0]},]}>bienestar emocional</Text> al afectar la <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[0]},]}>química cerebral</Text>. Una <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[0]},]}>dieta rica en nutrientes</Text> puede promover una mejor salud mental."</>
-      },
-      {
-        "teoria": true,
-        "title": "EFECTOS DEL ESTADO DE ÁNIMO EN LA ALIMENTACIÓN",
-        "content": <>Nuestro <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[1]},]}>estado de ánimo</Text> puede influir en nuestros <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[1]},]}>hábitos alimenticios</Text>. Por ejemplo, el <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[1]},]}>estrés</Text> y la <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[1]},]}>ansiedad</Text> a menudo llevan a comer alimentos menos saludables."</>
-      },
-      {
-        "teoria": true,
-        "title": "FUNCIÓN COGNITIVA Y NUTRICIÓN",
-        "content": <>Una <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[2]},]}>dieta equilibrada</Text> es crucial para mantener una buena <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[2]},]}>función cognitiva</Text>. Nutrientes como <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[2]},]}>vitaminas</Text> y <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[2]},]}>minerales</Text> son esenciales para el pensamiento claro y la memoria."</>
-      },
-      {
-        "teoria": true,
-        "title": "¿QUÉ SON LOS NUTRIENTES ESENCIALES?",
-        "content": <>Los <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[3]},]}>nutrientes esenciales</Text> son aquellos que el cuerpo no puede producir por sí mismo y deben obtenerse a través de la <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[3]},]}>alimentación</Text>. Estos incluyen <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[3]},]}>macronutrientes</Text> y <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[3]},]}>micronutrientes</Text>."</>
-      },
-      {
-        "teoria": true,
-        "title": "MACRONUTRIENTES: PRINCIPALES FUENTES DE ENERGÍA",
-        "content": <>Los <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[0]},]}>macronutrientes</Text> incluyen <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[0]},]}>carbohidratos</Text>, <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[0]},]}>proteínas</Text> y <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[0]},]}>grasas</Text>. Son necesarios en grandes cantidades para proporcionar <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[0]},]}>energía</Text> y mantener las funciones vitales."</>
-      },
-      {
-        "teoria": true,
-        "title": "CARBOHIDRATOS: LA GASOLINA DEL CUERPO",
-        "content": <>Los <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[1]},]}>carbohidratos</Text> son la principal fuente de <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[1]},]}>energía</Text> para el cuerpo. Se dividen en <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[1]},]}>simples</Text> y <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[1]},]}>complejos</Text>."</>
-      },
-      {
-        "teoria": true,
-        "title": "PROTEÍNAS: LOS BLOQUES CONSTRUCTIVOS",
-        "content": <>Las <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[2]},]}>proteínas</Text> son esenciales para el <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[2]},]}>crecimiento</Text> y la <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[2]},]}>reparación</Text> de tejidos. Están formadas por <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[2]},]}>aminoácidos</Text>, algunos de los cuales son esenciales y deben obtenerse de la dieta."</>
-      },
-      {
-        "teoria": true,
-        "title": "GRASAS: ENERGÍA Y PROTECCIÓN",
-        "content": <>Las <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[3]},]}>grasas</Text> proporcionan energía a largo plazo y son necesarias para la <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[3]},]}>absorción</Text> de <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[3]},]}>vitaminas</Text> solubles en grasa."</>
-      },
-      {
-        "teoria": true,
-        "title": "MICRONUTRIENTES: PEQUEÑOS PERO IMPORTANTES",
-        "content": <>Los <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[0]},]}>micronutrientes</Text>, como las <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[0]},]}>vitaminas</Text> y <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[0]},]}>minerales</Text>, son necesarios en pequeñas cantidades pero son cruciales para el <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[0]},]}>funcionamiento</Text> del cuerpo."</>
-      },
-      {
-        "teoria": true,
-        "title": "IMPORTANCIA DEL AGUA EN LA NUTRICIÓN",
-        "content": <>El <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[1]},]}>agua</Text> es esencial para todos los procesos del cuerpo, incluyendo la <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[1]},]}>digestión</Text> y el <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[1]},]}>transporte de nutrientes</Text>.</>
-      },
+
       
       {
         "teoria": true,
         "resposta": 1,
-        "title": "Según The Lancet Psychiatry, ¿cómo afecta una dieta rica en alimentos procesados al riesgo de problemas mentales?",
-        "content": [" 25% menor riesgo.", "58% mayor riesgo.", "Sin diferencia."]
+        "title": "What is the European Union law that regulates data protection?",
+        "content": ["PIPEDA", "GDPR", "CPRA"]
+      },
+      {
+        "teoria": true,
+        "resposta": 1,
+        "title": "What is the European Union law that regulates data protection?",
+        "content": ["PIPEDA", "GDPR", "CPRA"]
+      },
+      {
+        "teoria": true,
+        "resposta": 1,
+        "title": "What is the European Union law that regulates data protection?",
+        "content": ["PIPEDA", "GDPR", "CPRA"]
+      },
+      {
+        "teoria": true,
+        "resposta": 1,
+        "title": "What is the European Union law that regulates data protection?",
+        "content": ["PIPEDA", "GDPR", "CPRA"]
+      },
+       {
+        "teoria": true,
+        "resposta": 1,
+        "title": "Quin és la llei de la unió europea que legisla sobre protecció de dadeWhat is the European Union law that regulates data protection?",
+        "content": ["PIPEDA", "GDPR", "CPRA"]
       },
       
        
@@ -1100,21 +1075,18 @@ export default function inicidiet(){
 
   const handleScrollToSpot = () => {
     // Scroll to a specific y-offset
- 
     // You can adjust this value as needed
     scrollViewRef.current.scrollToEnd({ animated: true });
   };
 
   
-    return ( <View style={styles.container}>
-             
-         <ScrollView ref={scrollViewRef}  >
-          <LanguageLearnerApp coursename={"DIET"} color={2}anterior={0}titol ={"Semana 1: Introducción a la Nutrición y la Salud Mental"} lessons1={lessons1a1} estica={"/courses/Diet/apart1/"} />
-          <LanguageLearnerApp  lessons1={lessons2}  color={3}anterior={6}titol={"Week 2"} estica={"/courses/Diet/apart2/"} />
-          <LanguageLearnerApp  lessons1={lessons2}  color={0}anterior={6}titol={"Week 3"} estica={"/courses/Diet/apart2/"} />
-          <LanguageLearnerApp  lessons1={lessons2}  color={1}anterior={6}titol={"4. LAS PROTEÍNAS"} estica={"/courses/Diet/apart2/"} />
-        </ScrollView>
-
+    return (
+      <View style={styles.container}>       
+        <ScrollView ref={scrollViewRef}  >
+          <LanguageLearnerApp coursename={"Cyber Pillow"}   color={2} anterior={0} titol ={"Fundamentals and Historical Context "} lessons1={lessons1a1} estica={"/courses/Business/apart1/"} />
+          <LanguageLearnerApp  lessons1={lessons2}  color={3} anterior={6} titol={"Secure architecture and design"} estica={"/courses/Business/apart2/"} />
+          <LanguageLearnerApp  lessons1={lessons2}  color={0} anterior={12} titol={"Emerging tools and technologies "} estica={"/courses/Business/apart2/"} />
+         </ScrollView>
         <TouchableOpacity style={styles.title} onPress={handleScrollToSpot }><AntDesign name="arrowdown" size={40} color="white" /></TouchableOpacity>
         <Main/>
       </View>)
