@@ -3,19 +3,18 @@ import { useFonts } from 'expo-font';
 import AntDesign from '@expo/vector-icons/AntDesign';
 import CybersecurityPresentation from '../src/alertslider';
 import React, {useState, useEffect, useRef, useMemo} from "react";
+import Colors from "./colors";
 //import { dolentatop } from './pantallacarga';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useFocusEffect, useIsFocused } from '@react-navigation/native';
-import { Audio } from 'expo-av';
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { View, Text, StyleSheet,ScrollView, TextInput, TouchableOpacity, SafeAreaView, Dimensions,Animated, Image} from "react-native";
-import {LinearGradient} from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
-
+import EpicCalling from "./Cybercomponents/EpicCalling";
 import Constants from "expo-constants";
+import { supabase } from './db'
+
 let ombra =['#563E72','#B48E02','#6996AC',"#B36E47"];
-//let lila = ['#cb9fff',"#fede67","#94d9fb","#fd9a63"];
+//let lila = ['#cb9fff',"#090908ff","#94d9fb","#fd9a63"];
 let tronja= "#fd9a63";
 let blau="#94d9fb";
 let groc="#fede67";
@@ -25,10 +24,8 @@ let grupo =["#fede67","#cb9fff","#94dfb"];
 let paraula =0;
 
 
-
-
 export default function Index(){
-
+  const [opacityValue, setOpacityValue] = useState(0.5);
   const [showEND, setShowEND] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   console.log("reincia");
@@ -36,7 +33,7 @@ export default function Index(){
   useEffect(() => {
     // Esto corre **solo al montar** este componente
     if (global.nivellBusiness === undefined) {
-      global.nivellBusiness = 5;
+      global.nivellBusiness = 0;
     }
   }, []);
   const canviar = (param) => {
@@ -47,7 +44,11 @@ export default function Index(){
     setShowEND(false);
   };
   let alturatito = 70;
-  
+  const changeOpacity = (value) => {
+    // Normalizamos el valor para que esté en el rango [0,1]
+    const normalized = Math.max(0, Math.min(1, value));
+    setOpacityValue(0);
+  };
 
 
   const lessons1a1 = [
@@ -297,10 +298,7 @@ export default function Index(){
   const HoritzontaDiv = ({ name, price, imageUrl,route }) => {
     const router = useRouter();
     return(
-    
     <TouchableOpacity  onPress={() => router.push(route)}>
-  
-    
     <View style={styles.foodItem}>
       <Image source={{ uri: imageUrl }} style={styles.foodImage} />
       <View style={styles.foodDetails}>
@@ -344,7 +342,6 @@ export default function Index(){
           <Text style={styles.categoryIcon}>{emoji}</Text>{/*walking mobile-alt user-friends hand-holding-heart hands-helping*/}
           <Text style={styles.categoryName}>{name}</Text>
       </TouchableOpacity>
-  
     </View>
   );
   };
@@ -385,67 +382,84 @@ export default function Index(){
     return ( 
     <SafeAreaView style={styles.container}>
         {/*botons del mig */}
-        {isLoading && diapo==1 ? <CybersecurityPresentation estic={diapo} slideos={lessons1a1[0].exercicis} surt={canviar} final={showEND} acciofinal={setShowEND}/>: null}
-        {isLoading && diapo==2 ? <CybersecurityPresentation estic={diapo} slideos={lessons1a1[1].exercicis} surt={canviar} final={showEND} acciofinal={setShowEND}/>: null}
-       <Animated.View style={[styles.popup,  { transform: [{ translateY: dolentatop }] }]} visible={true}>
-        <TouchableOpacity style={{ alignItems: 'center' }}>
-          <View style={styles.ampli}>
-            <Text style={styles.popuptext}>Hello!</Text>
-          </View>
-        </TouchableOpacity>
-      </Animated.View>
-      <ScrollView contentContainerStyle={styles.scrollContent}>
-        <View style={styles.header}>
-          <Image
-            source={{ uri: 'https://via.placeholder.com/40' }}
-            style={styles.profileImage}
-          />
-          <Text style={styles.profileName}>Jenny Wilson        <TextInput
-          style={styles.input}
-          value={"a"}
-          onChangeText={()=>{}}
-          placeholder="Type a message..."
-        /></Text>
-        </View>
-        
-        <Text style={styles.title}>FIELDS</Text>
-        
-        <View style={styles.categories}>
-          <QuadratFields emoji={<FontAwesome5 name="walking" size={34} color="#fff" />} name="Teenagers" route="/courses/Sport" backcolor={tronja} fondo={ombra[3]} />{/**#333645 */}
-          <QuadratFields emoji={<FontAwesome5 name="mobile-alt" size={34} color="#fff" />} name="Business"  route="/courses/Business/inici" backcolor={blau} fondo={ombra[2]}/>
-          <QuadratFields emoji={<FontAwesome5 name="user-friends" size={34} color="#fff" />} name="Encara a decidir"  backcolor={groc} fondo={ombra[1]}/>
-          <QuadratFields emoji={<FontAwesome5 name="hand-holding-heart" size={34} color="#fff" />} name="Encara a decidir" route="/diary"  backcolor={lila} fondo={ombra[0]}/>
-          
-        </View>
-        <Text style={[styles.title,{marginBottom:10}]}>ALERT BUTTONS</Text>
-        <View style={styles.attackbuttons}>
-          {renderLessonButtons}
-        </View>
-        <View>
-           <Text style={styles.sectionTitle}>AI Mental Helper</Text>
-           {/*El constructor està al mateix document */}
-           <HoritzontaDiv
-             name="Loneliness assistant"
-             price="Talk with AI and relieve your Loneliness"
-             imageUrl="https://via.placeholder.com/80"
-             route="AItalk/chat"
-            />
-           <HoritzontaDiv
-            name="Mysogionistic helper"
-            price="6.70"
-            imageUrl="https://via.placeholder.com/80"
-            />
-          </View>
-       </ScrollView>
-      {!isLoading &&<Barranav />}
+        {opacityValue ==0.5 &&  (<View>
+        <EpicCalling changeOpacity={changeOpacity}/>  
+        <View style={[styles.opacitatAlta,{opacity:opacityValue}]}></View>
+          </View>)   }
+      
+           
+      
+    
+          {isLoading && diapo==1 ? <CybersecurityPresentation estic={diapo} slideos={lessons1a1[0].exercicis} surt={canviar} final={showEND} acciofinal={setShowEND}/>: null}
+          {isLoading && diapo==2 ? <CybersecurityPresentation estic={diapo} slideos={lessons1a1[1].exercicis} surt={canviar} final={showEND} acciofinal={setShowEND}/>: null}
+          <Animated.View style={[styles.popup,  { transform: [{ translateY: dolentatop }] }]} visible={true}>
+            <TouchableOpacity style={{ alignItems: 'center' }}>
+              <View style={styles.ampli}>
+                <Text style={styles.popuptext}>Hello!</Text>
+              </View>
+            </TouchableOpacity>
+          </Animated.View>
+          <ScrollView contentContainerStyle={styles.scrollContent}>
+                                                    <View style={styles.header}>
+                                                      <Image
+                                                        source={{ uri: 'https://via.placeholder.com/40' }}
+                                                        style={styles.profileImage}
+                                                      />
+                                                      <Text style={styles.profileName}>Jenny Wilson  <TextInput
+                                                      style={styles.input}
+                                                      value={"a"}
+                                                      onChangeText={()=>{}}
+                                                      placeholder="Type a message..."
+                                                    /></Text>
+                                                    </View>
+                                                    
+                                                    <Text style={styles.title}>FIELDS</Text>
+                                                    
+                                                    <View style={styles.categories}>
+                                                      <QuadratFields emoji={<FontAwesome5 name="walking" size={34} color="#fff" />} name="Teenagers" route="/courses/Sport" backcolor={tronja} fondo={ombra[3]} />{/**#333645 */}
+                                                      <QuadratFields emoji={<FontAwesome5 name="mobile-alt" size={34} color="#fff" />} name="Business"  route="/courses/Business/inici" backcolor={blau} fondo={ombra[2]}/>
+                                                      <QuadratFields emoji={<FontAwesome5 name="user-friends" size={34} color="#fff" />} name="Encara a decidir"  backcolor={groc} fondo={ombra[1]}/>
+                                                      <QuadratFields emoji={<FontAwesome5 name="hand-holding-heart" size={34} color="#fff" />} name="Encara a decidir" route="/diary"  backcolor={lila} fondo={ombra[0]}/>
+                                                      
+                                                    </View>
+                                                    <Text style={[styles.title,{marginBottom:10}]}>ALERT BUTTONS</Text>
+                                                    <View style={styles.attackbuttons}>
+                                                      {renderLessonButtons}
+                                                    </View>
+                                                    <View>
+                                                      <Text style={styles.sectionTitle}>AI Mental Helper</Text>
+                                                      {/*El constructor està al mateix document */}
+                                                      <HoritzontaDiv
+                                                        name="Loneliness assistant"
+                                                        price="Talk with AI and relieve your Loneliness"
+                                                        imageUrl="https://via.placeholder.com/80"
+                                                        route="AItalk/chat"
+                                                        />
+                                                      <HoritzontaDiv
+                                                        name="Mysogionistic helper"
+                                                        price="6.70"
+                                                        imageUrl="https://via.placeholder.com/80"
+                                                        />
+                                                      </View>
+          </ScrollView>
+   
+        {!isLoading &&<Barranav />}
     </SafeAreaView>);
 }
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#232531',
+    backgroundColor: Colors.FonsDark0,
     color:'white',
     paddingTop:Constants.statusBarHeight,
+  },
+  opacitatAlta:{
+    backgroundColor:'black',
+    width:width,
+    height:height + 3*Constants.statusBarHeight,
+    zIndex:1001,
+    
+    position:'absolute',
   },
   attackbuttons:{
     flexDirection:'row',
@@ -453,6 +467,7 @@ const styles = StyleSheet.create({
     
     justifyContent:'center',
   }
+  
   ,
     lesson: {
     width: 100,
@@ -467,6 +482,7 @@ const styles = StyleSheet.create({
     
     elevation: 3,
   },
+  
   input:{
     fontFamily:'Rubik-Bold',
     borderWidth: 1,

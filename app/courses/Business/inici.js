@@ -8,7 +8,7 @@ import { useRouter} from 'expo-router';
 import { useFonts } from 'expo-font';
 import LanguageLearnerApp from '../../../src/camino';
 import { dolentatop } from '../../pantallacarga';
-
+import { LinearGradient } from "expo-linear-gradient";
 
 const { width, height } = Dimensions.get('window');
   const direccions = ['/about', '/AItalk/chat', '/orange','/holis','e'];
@@ -303,7 +303,70 @@ export const lessons1a1 = [
       </>
     }
   ] },
-  
+   { id: 6, number: '6', exercicis:[{
+      "teoria": true,
+      "title": "REFLEXIÓN PERSONAL SOBRE LA NUTRICIÓN Y LA SALUD MENTAL",
+      "content": <>
+        Reflexionar sobre cómo nuestra <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[0]},]}>alimentación</Text> afecta nuestro <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[0]},]}>bienestar emocional</Text> es crucial. Considera cómo <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[0]},]}>los cambios</Text> en tu dieta podrían <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[0]},]}>mejorar tu salud</Text>.
+      </>
+    },
+    {
+      "teoria": true,
+      "title": "IDENTIFICACIÓN DE ÁREAS DE MEJORA EN TU DIETA",
+      "content": <>
+        Revisa tus <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[1]},]}>hábitos alimenticios</Text> actuales y busca áreas donde puedas <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[1]},]}>hacer mejoras</Text>. Considera la inclusión de <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[1]},]}>alimentos nutritivos</Text> y la <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[1]},]}>reducción de alimentos procesados</Text>.
+      </>
+    },
+    {
+      "teoria": true,
+      "title": "PLANIFICACIÓN DE UNA DIETA EQUILIBRADA",
+      "content": <>
+        Diseña un <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[2]},]}>plan de comidas</Text> que incluya una variedad de <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[2]},]}>nutrientes</Text> esenciales. Asegúrate de <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[2]},]}>incorporar frutas</Text>, verduras, y <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[2]},]}>proteínas magras</Text>.
+      </>
+    },
+    {
+      "teoria": true,
+      "title": "IMPORTANCIA DE UN ENFOQUE PERSONALIZADO",
+      "content": <>
+        Es fundamental que tu <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[3]},]}>plan alimenticio</Text> sea <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[3]},]}>personalizado</Text> para tus <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[3]},]}>necesidades</Text> individuales. Considera tus <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[3]},]}>preferencias</Text> y <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[3]},]}>restricciones</Text> dietéticas.
+      </>
+    },
+    {
+      "teoria": true,
+      "title": "ESTABLECIMIENTO DE OBJETIVOS REALISTAS",
+      "content": <>
+        Define <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[0]},]}>objetivos</Text> claros y <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[0]},]}>alcanzables</Text> para implementar cambios en tu <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[0]},]}>alimentación</Text>. Evalúa tus <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[0]},]}>progresos</Text> periódicamente.
+      </>
+    },
+    {
+      "teoria": true,
+      "title": "MONITOREO Y AJUSTES CONTINUOS",
+      "content": <>
+        Es importante <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[1]},]}>monitorear</Text> los efectos de los <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[1]},]}>cambios</Text> en tu dieta y hacer <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[1]},]}>ajustes</Text> según sea necesario. Observa cómo afectan a tu <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[1]},]}>estado de ánimo</Text>.
+      </>
+    },
+    {
+      "teoria": true,
+      "title": "EVALUACIÓN DEL IMPACTO EN LA SALUD MENTAL",
+      "content": <>
+        Reflexiona sobre el <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[2]},]}>impacto</Text> que los <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[2]},]}>cambios dietéticos</Text> han tenido en tu <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[2]},]}>salud mental</Text>. Ajusta tu <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[2]},]}>enfoque</Text> basado en los resultados.
+      </>
+    },
+    {
+      "teoria": true,
+      "title": "PLANIFICACIÓN DE LA ACTIVIDAD DE LA SEMANA",
+      "content": <>
+        Prepara la <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[3]},]}>actividad de la semana</Text>, que implica <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[3]},]}>actualizar tu horario</Text> de comidas con base en los <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[3]},]}>nuevos conocimientos</Text> adquiridos.
+      </>
+    },
+    {
+      "teoria": true,
+      "title": "COMPROMISO CON EL CAMBIO",
+      "content": <>
+        Comprométete a <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[0]},]}>seguir</Text> con tu <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[0]},]}>plan de alimentación</Text> y a <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[0]},]}>revisar</Text> regularmente tu progreso. Mantén un <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[0]},]}>diario</Text> de tus <Text style={[{fontFamily:'Rubik-Black'},{backgroundColor:lila[0]},]}>reflexiones</Text> y cambios.
+      </>
+    }
+  ] },
   ];
  export const lessons2 = [
     { id: 1, number: '1', exercicis:[{
@@ -1082,10 +1145,28 @@ export default function inicidiet(){
   
     return (
       <View style={styles.container}>       
-        <ScrollView ref={scrollViewRef}  >
-          <LanguageLearnerApp coursename={"Cyber Pillow"}   color={2} anterior={0} titol ={"Fundamentals and Historical Context "} lessons1={lessons1a1} estica={"/courses/Business/apart1/"} />
-          <LanguageLearnerApp  lessons1={lessons2}  color={3} anterior={6} titol={"Secure architecture and design"} estica={"/courses/Business/apart2/"} />
-          <LanguageLearnerApp  lessons1={lessons2}  color={0} anterior={12} titol={"Emerging tools and technologies "} estica={"/courses/Business/apart2/"} />
+
+ <ScrollView ref={scrollViewRef}  >
+             <LinearGradient
+                colors={["transparent", "rgba(0,0,0,0.9)"]}
+                style={{ width, height, position: "absolute",zIndex:99999999 ,top:height }}
+                start={{ x: 0.5, y: 0 }}
+                end={{ x: 0.5, y: 0.5 }}
+                pointerEvents="none"  
+             />
+       <LinearGradient
+        colors={[ "rgba(0,0,0,0.9)", "rgba(0,0,0,1)"]}
+        style={{ width, height, position: "absolute",zIndex:99999999,top:2*height }}
+        start={{ x: 0.5, y: 0 }}
+        end={{ x: 0.5, y: 0.4 }}
+         pointerEvents="none"  
+      />
+   
+          <LanguageLearnerApp coursename={"Cyber Pillows"}   color={2} anterior={0} titol ={"Cyberattacks "} lessons1={lessons1a1} estica={"/courses/Business/apart1/"} />
+          <LanguageLearnerApp  lessons1={lessons2}  color={3} anterior={6} titol={"Social engineering attacks"} estica={"/courses/Business/apart2/"} />
+          <LanguageLearnerApp  lessons1={lessons2}  color={0} anterior={12} titol={"Network attacks "} estica={"/courses/Business/apart2/"} />
+     
+        
          </ScrollView>
         <TouchableOpacity style={styles.title} onPress={handleScrollToSpot }><AntDesign name="arrowdown" size={40} color="white" /></TouchableOpacity>
         <Main/>

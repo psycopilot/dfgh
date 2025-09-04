@@ -1,8 +1,11 @@
 import React from 'react'
+import Colors from "../app/colors";
 import { Text, View, TouchableOpacity,StyleSheet,Dimensions} from 'react-native'
 import Constants from "expo-constants";
 import {Link} from "expo-router";
 import { FontAwesome } from '@expo/vector-icons';
+import Feather from '@expo/vector-icons/Feather';
+import Entypo from '@expo/vector-icons/Entypo';
 import { useRouter, useSegments  } from 'expo-router';
 const { width, height } = Dimensions.get('window');
 const Barranav = () =>{
@@ -13,24 +16,17 @@ const Barranav = () =>{
     return(
 
         <View style={[styles.navbar, {display:surtnavbar ?'none':'true'}]}>
-           
+
       <TouchableOpacity style={styles.navItem} onPress={() => router.push('/')}>
         <FontAwesome name="home" size={34} color="#fff" />
-       
       </TouchableOpacity>
-    <TouchableOpacity style={styles.navItem} onPress={() => router.push('/provarelaciona')}>
-        <FontAwesome name="search" size={34} color="#fff" />
+
+      <TouchableOpacity style={styles.navItem} onPress={() => router.push('/provarelaciona')}>
+        <Feather name="book-open" size={34} color="#fff" />
+      </TouchableOpacity>
+      <TouchableOpacity style={styles.navItem} onPress={() => router.push('/streak')}>
    
-      </TouchableOpacity>
-     
-      <TouchableOpacity style={styles.navItem} onPress={() => router.push('/books')}>
-        <FontAwesome name="plus-circle" size={34} color="#fff" />
-       
-      </TouchableOpacity>
-      
-      <TouchableOpacity style={styles.navItem} onPress={() => router.push('/settings')}>
-        <FontAwesome name="cog" size={34} color="#fffeff" />
-        
+        <Entypo name="flash" size={34} color="#fff" />
       </TouchableOpacity>
     </View>
 
@@ -41,14 +37,15 @@ const Barranav = () =>{
 const styles = StyleSheet.create({
     navbar: {
       flexDirection: 'row',
-      justifyContent: 'space-between',
+      justifyContent: 'center',
       alignItems: 'center',
     borderRadius:40, 
-       backgroundColor: '#333645',
+       backgroundColor: Colors.FonsDark0,
        position:'absolute',
-       zIndex:100000,
+        elevation: 6,
+       zIndex:1000,
       color:'#fff',
-      bottom:Constants.statusBarHeight/2,
+      bottom:Constants.statusBarHeight*2,
 
    
       height: height*0.09,
@@ -76,7 +73,7 @@ const styles = StyleSheet.create({
         textAlign:'center',
         marginBottom:height*0.003,
         alignItems:'center',
-        width: width*0.20,
+        width: width*0.25,
     },
     navText:{
     
